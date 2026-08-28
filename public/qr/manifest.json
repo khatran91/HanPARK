@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-08-28T06:02:30.637Z",
+  "baseUrl": "http://172.20.10.2:4173/",
+  "spots": [
+    {
+      "code": "1024",
+      "name": "Lý Thường Kiệt",
+      "address": "54 Lý Thường Kiệt · Hoàn Kiếm",
+      "targetUrl": "http://172.20.10.2:4173/?code=1024&source=pole",
+      "png": "qr-1024.png",
+      "poleSvg": "pole-1024.svg"
+    },
+    {
+      "code": "2208",
+      "name": "Tràng Tiền",
+      "address": "18 Tràng Tiền · Hoàn Kiếm",
+      "targetUrl": "http://172.20.10.2:4173/?code=2208&source=pole",
+      "png": "qr-2208.png",
+      "poleSvg": "pole-2208.svg"
+    },
+    {
+      "code": "3106",
+      "name": "Nguyễn Du",
+      "address": "72 Nguyễn Du · Hai Bà Trưng",
+      "targetUrl": "http://172.20.10.2:4173/?code=3106&source=pole",
+      "png": "qr-3106.png",
+      "poleSvg": "pole-3106.svg"
+    }
+  ]
+}
