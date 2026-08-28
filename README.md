@@ -45,7 +45,7 @@ Three QR sets are available in `public/qr/`. Each set includes a high-resolution
 - `qr-2208.png` and `pole-2208.svg`
 - `qr-3106.png` and `pole-3106.svg`
 
-The checked-in prototype codes currently point to `http://172.20.10.2:4173/` for local mobile testing. Do not print these permanently. Regenerate them with the final HTTPS address before a street pilot:
+The checked-in codes point to the public HanPark PWA at `https://hanpark-hanoi.khatran9123.chatgpt.site/`. Regenerate them if the production domain changes:
 
 ```bash
 npm run generate:qr -- --base-url https://your-permanent-domain.example/
