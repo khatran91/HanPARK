@@ -17,11 +17,37 @@ HanPark is a mobile-first parking payment prototype for passenger cars in HÃ  Ná
 
 The checkout is deliberately simulated. It does not transmit personal or financial data and does not move real money.
 
-System phone notifications require a secure HTTPS deployment and user permission. The local-network HTTP test build still shows the in-app 30-minute reminder. Reliable reminders after the app is fully closed will require server-side Web Push in production.
+The native iOS and Android builds schedule the 30-minute warning with the phone's local-notification system, so the reminder can appear after HanPark is closed. The web build still requires HTTPS and notification permission; reliable closed-browser reminders on the PWA will require server-side Web Push in production.
+
+## Native mobile apps
+
+HanPark includes Capacitor projects for iOS and Android under `ios/` and `android/`. Both use the application ID `vn.hanpark.app`, bundle the web interface locally, and include branded app icons, launch screens, and native local notifications.
+
+Build the web bundle and copy it into both native projects:
+
+```bash
+npm run mobile:sync
+```
+
+Open the iOS app in Xcode:
+
+```bash
+npm run mobile:ios
+```
+
+Select your Apple development team and a connected iPhone, then press Run. Xcode 26+ with the iOS platform component is required.
+
+Open the Android app in Android Studio:
+
+```bash
+npm run mobile:android
+```
+
+Install the Android SDK when prompted, select a connected Android phone or emulator, and press Run. App Store and Google Play distribution also require developer accounts, signing, production payment services, and store review.
 
 ## Run locally
 
-Requirements: Node.js 20 or newer.
+Requirements: Node.js 22 or newer.
 
 ```bash
 npm install

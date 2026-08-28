@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getExpiryReminderDelay } from './notifications'
+import { getExpiryReminderDelay, getNativeNotificationId } from './notifications'
 
 describe('expiry reminders', () => {
   it('schedules a 30-minute warning for longer sessions', () => {
@@ -12,5 +12,12 @@ describe('expiry reminders', () => {
     const now = 1_000_000
     const endsAt = now + 15 * 60 * 1000
     expect(getExpiryReminderDelay(endsAt, now)).toBe(0)
+  })
+
+  it('creates a stable positive 32-bit identifier for native reminders', () => {
+    const id = getNativeNotificationId('session-example-123')
+    expect(id).toBe(getNativeNotificationId('session-example-123'))
+    expect(id).toBeGreaterThan(0)
+    expect(id).toBeLessThanOrEqual(2_147_483_647)
   })
 })

@@ -3,15 +3,26 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && node scripts/clean-dist.mjs && vite build && vite build --ssr worker/index.ts",
+    "build:client": "tsc -b && node scripts/clean-dist.mjs && vite build",
+    "build": "npm run build:client && vite build --ssr worker/index.ts",
     "generate:qr": "node scripts/generate-qr.mjs",
+    "mobile:sync": "npm run build:client && cap sync",
+    "mobile:ios": "npm run mobile:sync && cap open ios",
+    "mobile:android": "npm run mobile:sync && cap open android",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc -b --pretty false"
   },
   "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/ios": "^8.5.0",
+    "@capacitor/local-notifications": "^8.3.1",
     "@fontsource/dm-sans": "latest",
     "@fontsource/manrope": "latest",
     "@vitejs/plugin-react": "latest",
@@ -21,6 +32,7 @@
     "vite": "latest"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.5.0",
     "@openai/sites-vite-plugin": "^0.1.0",
     "@testing-library/jest-dom": "latest",
     "@testing-library/react": "latest",
