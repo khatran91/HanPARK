@@ -6,6 +6,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), sites()],
   build: isSsrBuild
     ? {
+        copyPublicDir: false,
         emptyOutDir: false,
         outDir: 'dist/server',
         rollupOptions: {
@@ -15,7 +16,9 @@ export default defineConfig(({ isSsrBuild }) => ({
           },
         },
       }
-    : undefined,
+    : {
+        outDir: 'dist/client',
+      },
   test: {
     environment: 'jsdom',
     globals: true,
