@@ -19,6 +19,10 @@ The checkout is deliberately simulated. It does not transmit personal or financi
 
 The native iOS and Android builds schedule the 30-minute warning with the phone's local-notification system, so the reminder can appear after HanPark is closed. The web build still requires HTTPS and notification permission; reliable closed-browser reminders on the PWA will require server-side Web Push in production.
 
+## Public web app
+
+The GitHub Pages build is published at [khatran91.github.io/HanPARK](https://khatran91.github.io/HanPARK/). Pushing to `main` automatically builds and deploys the PWA through the checked-in GitHub Actions workflow.
+
 ## Native mobile apps
 
 HanPark includes Capacitor projects for iOS and Android under `ios/` and `android/`. Both use the application ID `vn.hanpark.app`, bundle the web interface locally, and include branded app icons, launch screens, and native local notifications.
@@ -71,7 +75,7 @@ Three QR sets are available in `public/qr/`. Each set includes a high-resolution
 - `qr-2208.png` and `pole-2208.svg`
 - `qr-3106.png` and `pole-3106.svg`
 
-The checked-in codes point to the public HanPark PWA at `https://hanpark-hanoi.khatran9123.chatgpt.site/`. Regenerate them if the production domain changes:
+The checked-in codes point to the public HanPark PWA at `https://khatran91.github.io/HanPARK/`. Regenerate them if the production domain changes:
 
 ```bash
 npm run generate:qr -- --base-url https://your-permanent-domain.example/

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-08-28T06:21:29.646Z",
-  "baseUrl": "https://hanpark-hanoi.khatran9123.chatgpt.site/",
+  "generatedAt": "2026-08-28T07:34:15.983Z",
+  "baseUrl": "https://khatran91.github.io/HanPARK/",
   "spots": [
     {
       "code": "1024",
       "name": "Lý Thường Kiệt",
       "address": "54 Lý Thường Kiệt · Hoàn Kiếm",
-      "targetUrl": "https://hanpark-hanoi.khatran9123.chatgpt.site/?code=1024&source=pole",
+      "targetUrl": "https://khatran91.github.io/HanPARK/?code=1024&source=pole",
       "png": "qr-1024.png",
       "poleSvg": "pole-1024.svg"
     },
@@ -14,7 +14,7 @@
       "code": "2208",
       "name": "Tràng Tiền",
       "address": "18 Tràng Tiền · Hoàn Kiếm",
-      "targetUrl": "https://hanpark-hanoi.khatran9123.chatgpt.site/?code=2208&source=pole",
+      "targetUrl": "https://khatran91.github.io/HanPARK/?code=2208&source=pole",
       "png": "qr-2208.png",
       "poleSvg": "pole-2208.svg"
     },
@@ -22,7 +22,7 @@
       "code": "3106",
       "name": "Nguyễn Du",
       "address": "72 Nguyễn Du · Hai Bà Trưng",
-      "targetUrl": "https://hanpark-hanoi.khatran9123.chatgpt.site/?code=3106&source=pole",
+      "targetUrl": "https://khatran91.github.io/HanPARK/?code=3106&source=pole",
       "png": "qr-3106.png",
       "poleSvg": "pole-3106.svg"
     }

@@ -5,6 +5,11 @@ import { formatCountdown } from '../domain/parking'
 
 export const EXPIRY_REMINDER_MINUTES = 30
 const REMINDER_PREFIX = 'hanpark.reminder.sent.'
+const APP_ICON_URL = `${import.meta.env.BASE_URL}icon.svg`
+
+function getActiveParkingUrl(): string {
+  return new URL(`${import.meta.env.BASE_URL}?view=active`, window.location.origin).toString()
+}
 
 export type NotificationAvailability = NotificationPermission | 'unsupported' | 'insecure'
 
@@ -94,10 +99,10 @@ export function scheduleExpiryNotification(session: ParkingSession, vehicle: Veh
     localStorage.setItem(receiptKey, new Date().toISOString())
     void showNotification('Phiên đỗ sắp hết hạn', {
       body: `${vehicle.plate} còn ${formatCountdown(session.endsAt)} tại ${session.spot.name}.`,
-      icon: '/icon.svg',
-      badge: '/icon.svg',
+      icon: APP_ICON_URL,
+      badge: APP_ICON_URL,
       tag: `hanpark-${session.id}`,
-      data: { url: '/?view=active' },
+      data: { url: getActiveParkingUrl() },
     })
   }, delay)
 
